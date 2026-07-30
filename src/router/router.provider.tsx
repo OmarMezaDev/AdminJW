@@ -13,6 +13,7 @@ export const router = createBrowserRouter([
     },
     {
         path: "/login",
+        index: true,
         // middleware: [logginMiddleware],
         Component: Login,
     },
@@ -20,7 +21,7 @@ export const router = createBrowserRouter([
         path: '*',
         Component: Login,
         // middleware: [logginMiddleware]
-    }
+    },
 ]);
 
 // async function logginMiddleware({ request }, next) {

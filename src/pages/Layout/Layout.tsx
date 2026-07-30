@@ -1,12 +1,22 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { TiThMenu } from "react-icons/ti";
-import { Outlet } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import { UserContext } from "../../context/UserContext";
 
 export const Layout = () => {
 
+    let navigate = useNavigate();
+
     const { user } = useContext(UserContext);
     const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
+    useEffect(() => {
+
+        if (!user)
+            navigate('/login')
+
+    }, [user])
+
 
     return (
         <main className="relative h-screen w-screen overflow-x-hidden">
