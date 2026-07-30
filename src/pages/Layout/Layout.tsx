@@ -1,4 +1,4 @@
-import { useContext, useState, type PropsWithChildren } from "react";
+import { useContext, useState } from "react";
 import { TiThMenu } from "react-icons/ti";
 import { Outlet } from "react-router";
 import { UserContext } from "../../context/UserContext";
@@ -13,7 +13,7 @@ export const Layout = () => {
             <header className="sticky top-0 flex justify-end items-center bg-glass w-full h-16 px-4 py-2">
                 <ul className={`absolute flex items-center text-white text-xl px-2 right-20 h-10 w-auto ${menuOpen ? 'right-[calc(85%)] md:right-[calc(75%)] lg:right-[calc(33%)]' : 'right-2 md:right-10'} transition-all transition-normal duration-700`}>
                     <li className="min-w-50 max-w-60">
-                        Bienvenido <b>{user.name}</b>
+                        Bienvenido <b>{user ? user.name : ''}</b>
                     </li>
                 </ul>
                 <button

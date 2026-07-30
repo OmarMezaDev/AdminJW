@@ -24,14 +24,16 @@ export const Login = () => {
 
         const formData = new FormData(event.currentTarget);
 
-        const email = formData.get('txtEmail').toString() ?? '';
-        const password = formData.get('txtPassword').toString() ?? '';
+        const email = formData.get('txtEmail')?.toString() ?? '';
+        const password = formData.get('txtPassword')?.toString() ?? '';
 
         console.log(email);
 
         if (!validateEmail(email)) {
             setEmailError('Email no es valido')
-            emailInput.current.focus();
+
+            if (emailInput.current) (emailInput.current as HTMLInputElement).focus();
+
             return;
         }
 

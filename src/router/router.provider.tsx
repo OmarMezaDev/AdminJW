@@ -1,9 +1,7 @@
-import { createBrowserRouter, createContext, redirect } from "react-router";
+import { createBrowserRouter } from "react-router";
 import { Login } from "../pages/login/Login";
 import { Home } from "../pages/home/Home";
 import { Layout } from "../pages/Layout/Layout";
-import { UserContext, UserContextProvider } from "../context/UserContext";
-import { use } from "react";
 
 export const router = createBrowserRouter([
     {
@@ -25,20 +23,20 @@ export const router = createBrowserRouter([
     }
 ]);
 
-async function logginMiddleware({ request }, next) {
+// async function logginMiddleware({ request }, next) {
 
-    const usuario = use(UserContext)
+//     const usuario = use(UserContext)
 
-    let url = new URL(request.url);
+//     let url = new URL(request.url);
 
-    console.log({ url });
+//     console.log({ url });
 
-    if (url.pathname === '/login' && usuario.isAuthenticated)
-        throw redirect('/home');
+//     if (url.pathname === '/login' && usuario.isAuthenticated)
+//         throw redirect('/home');
 
-    if (url.pathname !== 'login' && !usuario.isAuthenticated)
-        throw redirect('/login');
+//     if (url.pathname !== 'login' && !usuario.isAuthenticated)
+//         throw redirect('/login');
 
-    return next();
+//     return next();
 
-}
+// }
